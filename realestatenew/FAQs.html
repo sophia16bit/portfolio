@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQs</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/custom.css">
+  <script src="js/script.js"></script>
+</head>
+<body>
+    <nav class="navbar navbar-light bg-light position-relative" id="mynavh" >
+  <div class="container-fluid">
+
+    <!-- Left: Hamburger -->
+   <button class="navbar-toggler" type="button" onclick="toggleMenu()">
+  <span class="navbar-toggler-icon"></span>
+</button>
+
+
+    <!-- Center: Logo/Brand (always centered) -->
+    <a class="navbar-brand navbar-center" href="#">
+      <img src="images/logo.png" alt="Logo"  class="rounded-circle me-1"
+     style="width: 100px; height: 100px; object-fit: cover;">
+      Nevada Homes
+    </a>
+
+    <!-- Right: Contact button -->
+    <a href="#contact" class="btn ">
+      <i style="font-size: 40px;" class="bi bi-person" ></i>
+    </a>
+  </div>
+
+  <!-- Dropdown Menu -->
+ <!-- Slide-out Menu -->
+<div id="slideMenu" class="slide-menu">
+  <button class="close-btn" onclick="toggleMenu()">&times;</button>
+  <a class="nav-link" href="#">Home</a>
+  <a class="nav-link" href="about us.html">About</a>
+  <a class="nav-link" href="apply.html">Apply</a>
+  <a class="nav-link" href="properties.html">Properties</a>
+  <a class="nav-link" href="contact.html">Contact Us</a>
+  <a class="nav-link" href="login.html">Register</a>
+</div>
+
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+             <div class="card text-white">
+    <img src="images/banner.png" class="card-img" alt="Background" style="min-height: 100vh;
+ ">
+
+    <div class="card-img-overlay d-flex flex-column justify-content-center align-items-center text-center">
+      <h1 class="text-shadow">Nevada Homes — Where Your Dream Home Becomes Reality</h1>
+      <p class="text-shadow">We help you find your place, invest and build wealth in lagos</p>
+     
+     </div>
+       </div>
+        </div>
+    </div>
+ 
+</div>
+<!-- faq section -->
+  <div class="container '">
+    <div class="row-ms-3 mt-4 mb-3">
+                <div class="col-md-12">
+            <div class="accordion" id="accordionPanelsStayOpenExample">
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="panelsStayOpen-headingOne">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true" aria-controls="panelsStayOpen-collapseOne">
+         How do I contact a real estate agent?
+      </button>
+    </h2>
+    <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse show" aria-labelledby="panelsStayOpen-headingOne">
+      <div class="accordion-body">
+        <h6>Each property listing includes contact details for the agent. You can call, email, or message them directly through the website.</h6>
+      </div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="panelsStayOpen-headingTwo">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseTwo" aria-expanded="false" aria-controls="panelsStayOpen-collapseTwo">
+        What should I do if I encounter a problem on the website?
+      </button>
+    </h2>
+    <div id="panelsStayOpen-collapseTwo" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingTwo">
+      <div class="accordion-body">
+      <h6>Please contact our support team through the "Contact Us" page, and we will assist you promptly.</h6>
+      </div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="panelsStayOpen-headingThree">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
+        What documents do I need to rent a property?
+      </button>
+    </h2>
+    <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingThree">
+      <div class="accordion-body">
+      Typically, you’ll need a valid ID, proof of income or employment, and a rental application form. Specific requirements may vary by landlord.
+      </div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="panelsStayOpen-headingThree">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
+        What defines a luxury home on your site?
+      </button>
+    </h2>
+    <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingThree">
+      <div class="accordion-body">
+      <h6>Luxury homes typically feature premium locations, upscale amenities, unique architecture, and higher price points. Use the “Luxury Homes” filter to explore these listings.</h6>
+      </div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="panelsStayOpen-headingThree">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
+         Can I get a private tour for luxury properties?
+      </button>
+    </h2>
+    <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingThree">
+      <div class="accordion-body">
+      <h6>Yes, private showings can be arranged for luxury homes. Contact the listing agent directly to schedule an exclusive tour.</h6>
+      </div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="panelsStayOpen-headingThree">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
+        Is my personal data safe on your site?
+      </button>
+    </h2>
+    <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingThree">
+      <div class="accordion-body">
+      <h6>We prioritize your privacy and use industry-standard encryption to protect your data. Read our Privacy Policy for more details.</h6>
+      </div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="panelsStayOpen-headingThree">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
+        Do you offer mortgage or loan assistance?
+      </button>
+    </h2>
+    <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingThree">
+      <div class="accordion-body">
+      We partner with trusted mortgage advisors who can help you explore financing options suited to your needs.
+      </div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="panelsStayOpen-headingThree">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
+        Do you offer legal or inspection services?
+      </button>
+    </h2>
+    <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingThree">
+      <div class="accordion-body">
+      While we don’t provide legal or inspection services directly, we can connect you with verified professionals.
+
+
+      </div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="panelsStayOpen-headingThree">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
+        Can I save properties to review later?
+      </button>
+    </h2>
+    <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingThree">
+      <div class="accordion-body">
+     Absolutely! Create an account or log in to save your favorite properties to your personal wishlist for easy access.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+        </div>
+    </div>
+  </div>
+
+
+
+
+
+
+<footer class="bg-dark text-light pt-5 pb-4">
+  <div class="container">
+    <div class="row">
+
+      <!-- About & Contact Info -->
+      <div class="col-md-3">
+        <h5 class="mb-3">Nevada Homes</h5>
+        <p>Your trusted partner in real estate.</p>
+        <p><i class="bi bi-telephone-fill"></i> +234 810 157 7094</p>
+        <p><i class="bi bi-telephone-fill"></i> +234 703 324 6298</p>
+        <p><i class="bi bi-envelope-fill"></i> info@nevadahomes.com</p>
+        <p><i class="bi bi-geo-alt-fill"></i> 35 modupe akaji/ ikoyi, Lagos.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-2">
+        <h5 class="mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-decoration-none text-light">Home</a></li>
+          <li><a href="about us.html" class="text-decoration-none text-light">About Us</a></li>
+          <li><a href="properties.html" class="text-decoration-none text-light">Properties</a></li>
+          <li><a href="contact.html" class="text-decoration-none text-light">Contact</a></li>
+          <li><a href="#" class="text-decoration-none text-light">FAQs</a></li>
+          <li><a href="#" class="text-decoration-none text-light">Find an Agent</a></li>
+        </ul>
+      </div>
+
+      <!-- Careers -->
+      <div class="col-md-3">
+        <h5 class="mb-3">Join Our Team</h5>
+        <p>Build a career in real estate with Nevada Homes.</p>
+        <a href="apply.html" class="btn btn-outline-light btn-sm">Apply Now</a>
+      </div>
+
+      <!-- Verified Info -->
+      <div class="col-md-2">
+        <h5 class="mb-3">Verified By</h5>
+        <p>State License Authority</p>
+        <img src="imageforrow2/badge.png" alt="License Badge" style="width: 80px;">
+      </div>
+
+      <!-- Social Icons -->
+      <div class="col-md-2 text-md-end mt-3 mt-md-0">
+        <h5 class="mb-3">Connect</h5>
+        <a href="#" class="text-light me-2"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="text-light me-2"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="text-light me-2"><i class="bi bi-linkedin"></i></a>
+        <a href="#" class="text-light"><i class="bi bi-twitter-x"></i></a>
+      </div>
+
+    </div>
+
+    <hr class="bg-light mt-4">
+    <div style="background-color: #007bff;">
+      <div class="text-center bg-dark">
+      <p class="mb-0">&copy; 2025 Nevada Homes. All rights reserved.</p>
+    </div>
+    </div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

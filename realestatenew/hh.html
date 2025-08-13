@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  
+</head>
+<style>
+  .navbar-center {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .location-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 50px;
+  padding: 20px;
+}
+
+.location-card {
+  display: flex;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.2s ease;
+  background-color: #fff;
+  height: 100px;
+}
+
+.location-card:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.645);
+  color: black;
+}
+
+.location-card img {
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.location-info {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.location-info h3 {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.location-info p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+.location-section {
+  background-color: beige;
+  /* light gray or any color you prefer */
+  padding: 70px 0;
+  margin-top: 40px;
+  
+}
+
+.location-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.location-container h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  text-align: center;
+  color: #333;
+}
+.about-section {
+  background-color: rgba(0, 0, 0, 0.5);
+  background-image: url('images/beach.png'); 
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+}
+
+.about-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+   background-color: rgba(0, 0, 0, 0.5);
+  background-image: url('images/beach.png'); /* Replace with your image path */
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+}
+
+.about-card {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+}
+
+.about-card h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.about-card p {
+  line-height: 1.6;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.read-more-btn {
+  display: inline-block;
+  background-color: #002244; /* Your brand color */
+  color: white;
+  padding: 10px 24px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+}
+</style>
+<body>
+  <header class="mobile-header">
+    <div class="menu-icon"></div>
+
+  </header>
+    <div class="row-ms-3 mt-5 " >
+          <div class="col-md-12">
+          <h1 class="title" >
+                  <p style="text-align: center;" >Top Rental Properties in the Market</p>
+                  <p style="font-size: small; text-align: center;">check out some of the best properties for rent in lagos <strong style="color: red;"> NOW!!!</strong></p>
+                </h1>
+          </div>
+          </div>
+
+               <div class="row">
+                <div class="col-md-3 p-2">
+
+           <div class="position-relative">
+                    <a href="#"> 
+            <img src="imageforrow2/rent1.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+               <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">For Rent</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           
+           <div
+            style="font-size: 40px;">#280,000 <i class="bi bi-heart-fill"></i></div>
+           </div>
+           <small style="color: red;"></small>
+            <h3 class="text-effect">Rose Court Apartments</h3>
+            <p> A clean 1-bedroom mini flat in a secure compound, close to UNILAG and BRT routes. Ideal for students and young professionals.</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect"> yaba</small>
+            
+            </div>
+
+           <div class="col-md-3 p-2">
+
+           <div class="position-relative">
+                    <a href="#"> 
+            <img src="imageforrow2/rent2.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+               <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">For Rent</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2"
+            style="font-size: 40px;">#450,000 <i class="bi bi-heart-fill"></i></div>
+           </div>
+           <small style="color: red;">maisonette</small>
+            <h3 class="text-effect"> Peace Villa</h3>
+            <p>A Luxurious 2-bedroom apartment in a peaceful neighborhood. Great for small families or roommates.</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect">Egbeda</small>
+            
+            </div>
+
+             <div class="col-md-3 p-2">
+
+           <div class="position-relative">
+                    <a href="#"> 
+            <img src="imageforrow2/p6.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+               <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">For Rent</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2"
+            style="font-size: 40px;">#3,000,000 <i class="bi bi-heart-fill"></i></div>
+           </div>
+           <small style="color: red;">detached</small>
+            <h3 class="text-effect">The Coastal Retreat</h3>
+            <p>Spacious 4-bedroom duplex with modern finishes, a home office, and close proximity to the beach.</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect"> Lekki Phase 2</small>
+            
+            </div>
+
+            <div class="col-md-3 p-2">
+
+           <div class="position-relative">
+                    <a href="#"> 
+            <img src="imageforrow2/p1.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+               <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">For Rent</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2"
+            style="font-size: 40px;">#2,000,000 <i class="bi bi-heart-fill"></i></div>
+           </div>
+           <small style="color: red;">detached</small>
+            <h3 class="text-effect">The Garden Villa</h3>
+            <p>Charming 3-bedroom bungalow set in a lush garden, offering tranquility and privacy.
+
+</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect"> Ikeja GRA</small>
+             
+
+          </div>
+          
+            </div>   
+            <div class="text-center mt-4">
+  <a href="#" class="btn btn-primary btn-lg" id="mybutton"><i class="bi bi-arrow-right-circle-fill"></i>
+    Browse Properties for Rent
+  </a>
+</div>
+           <!-- location side -->
+<section class="location-section">
+  <div class="location-container">
+    <div class="location-overlay">
+      
+                   <div class="location-grid">
+  <a href="/properties?location=ikoyi" class="location-card">
+    <img src="images/loc1.png" alt="Ikoyi">
+    <div class="location-info">
+      <h3>Ikoyi</h3>
+      <p class="text-effect">467 Properties</p>
+    </div>
+  </a>
+
+  <a href="/properties?location=banana-island" class="location-card">
+    <img src="images/loc2.png" alt="Banana Island">
+    <div class="location-info">
+      <h3>Banana Island</h3>
+      <p class="text-effect">53 Properties</p>
+    </div>
+  </a>
+ <a href="/properties?location=banana-island" class="location-card">
+    <img src="images/loc3.png" alt="Banana Island">
+    <div class="location-info">
+      <h3>Victoria Island</h3>
+      <p class="text-effect">53 Properties</p>
+    </div>
+  </a>
+ <a href="/properties?location=banana-island" class="location-card">
+    <img src="images/loc4.png" alt="Banana Island">
+    <div class="location-info">
+      <h3>Eko Atlantic</h3>
+      <p class="text-effect">53 Properties</p>
+    </div>
+  </a>
+ <a href="/properties?location=banana-island" class="location-card">
+    <img src="images/loc5.png" alt="Banana Island">
+    <div class="location-info">
+      <h3>Oniru</h3>
+      <p class="text-effect">53 Properties</p>
+    </div>
+  </a>
+ <a href="/properties?location=banana-island" class="location-card">
+    <img src="images/loc6.png" alt="Banana Island">
+    <div class="location-info">
+      <h3>Lekki</h3>
+      <p class="text-effect">53 Properties</p>
+    </div>
+  </a>
+ <a href="/properties?location=banana-island" class="location-card">
+    <img src="images/loc7.png" alt="Banana Island">
+    <div class="location-info">
+      <h3>Ikate</h3>
+      <p class="text-effect">53 Properties</p>
+    </div>
+  </a>
+ <a href="/properties?location=banana-island" class="location-card">
+    <img src="images/loc8.png" alt="Banana Island">
+    <div class="location-info">
+      <h3>Osapa</h3>
+      <p class="text-effect">53 Properties</p>
+    </div>
+  </a>
+ <a href="/properties" class="location-card">
+    <img src="images/loc9.png" alt="Banana Island">
+    <div class="location-info">
+      <h3>Chevron</h3>
+      <p class="text-effect">53 Properties</p>
+    </div>
+  </a>
+
+  <!-- Add more as needed -->
+</div>
+    </div>
+  </div>
+</section>
+<!-- end of first section -->
+
+          <!-- about section -->
+ <section class="about-section">
+  <div class="about-container">
+    <div class="about-card">
+      <h2>About Us</h2>
+      <p>At SOS Homes, we set out with a clear mission — to transform the housing experience in Lagos.
+We’re tackling the real estate challenges head-on by making home ownership and access easier for everyone.
+
+Whether you're a salary earner, a small business owner, or someone with a taste for luxury, <strong> SOS Homes offers affordable and premium housing solutions designed just for you.</strong></p>
+      <p>We believe that everyone deserves a place to call home — and we’re here to make your dream home possible, anywhere and everywhere.
+
+And it doesn’t stop there. <strong>If you share our passion for real estate and community impact, you can also join our team.</strong>
+At SOS Homes, we’re not just selling houses — we're reshaping the future of real estate in Lagos.</p>
+      <a href="about us.html" class="read-more-btn">Read More</a>
+    </div>
+  </div>
+</section>
+                </div>
+                <!-- end of the first container -->
+            
+                 </div>
+
+                
+               
+          <!-- award section -->
+          <section style="background: #fff; padding: 60px 20px; text-align: center;">
+  <!-- Awards Header -->
+  <h2 style="font-size: 2.2rem; margin-bottom: 10px;">Awards</h2>
+  <p style="max-width: 700px; margin: 0 auto 40px;">
+    At Nevada Homes, we’re proud to be recognized for excellence. Our team’s dedication to trust, innovation, and service has earned us these honors in the Nigerian real estate space.
+  </p>
+
+  <!-- Real Award Photos -->
+  <div class="awards-photos" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 50px;">
+    <img src="images/award1.png" alt="Award Ceremony 1" style="width: 180px; height: 180px; object-fit: cover; border-radius: 12px;"> 
+    <img src="images/award2.png" alt="Award Ceremony 2" style="width: 180px; height: 180px; object-fit: cover; border-radius: 12px;">
+    <img src="images/award3.png" alt="Award Ceremony 3" style="width: 180px; height: 180px; object-fit: cover; border-radius: 12px;">
+    <img src="images/award4.png" alt="Award Ceremony 4" style="width: 180px; height: 180px; object-fit: cover; border-radius: 12px;">
+  </div>
+
+  <!-- Records -->
+  <h3 style="font-size: 1.8rem; margin-bottom: 10px;">We Set the Records</h3>
+  <p style="margin-bottom: 30px;">Our numbers speak for themselves</p>
+  
+  <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 30px; max-width: 900px; margin: 0 auto;">
+    <div>
+      <h4 style="font-size: 1.6rem;">1,500+</h4>
+      <p>Happy Clients</p>
+    </div>
+    <div>
+      <h4 style="font-size: 1.6rem;">₦250M+</h4>
+      <p>Transaction Volume</p>
+    </div>
+    <div>
+      <h4 style="font-size: 1.6rem;">800+</h4>
+      <p>Properties Sold</p>
+    </div>
+    <div>
+      <h4 style="font-size: 1.6rem;">3,000+</h4>
+      <p>Active Listings</p>
+    </div>
+    <div>
+      <h4 style="font-size: 1.6rem;">6 Awards</h4>
+      <p>of Excellence Won</p>
+    </div>
+  </div>
+</section>
+
+          <section style="padding: 40px 20px; background: #f9f9f9;">
+  <h2 style="text-align: center; font-size: 2rem; margin-bottom: 20px;">
+    Meet our Neighbourhood Specialists
+  </h2>
+
+  <div id="teamSlider" style="display: flex; overflow-x: auto; scroll-behavior: smooth; gap: 20px; padding: 10px;">
+    <!-- Card 1 -->
+    <div style="flex: 0 0 auto; width: 250px; background: white; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
+      <img src="profileimg/wman1.png" style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px;">
+      <p style="margin-top: 10px;">Kemi Adeyinka</p>
+    </div>
+    
+    <!-- Card 2 -->
+    <div style="flex: 0 0 auto; width: 250px; background: white; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
+      <img src="profileimg/man2.png" style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px;">
+      <p style="margin-top: 10px;">Ngonadi Uzoma</p>
+    </div>
+
+    <!-- Card 3 -->
+    <div style="flex: 0 0 auto; width: 250px; background: white; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
+      <img src="profileimg/man3.png" style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px;">
+      <p style="margin-top: 10px;">Peter Ogunremi</p>
+    </div>
+
+    <!-- Card 4 -->
+    <div style="flex: 0 0 auto; width: 250px; background: white; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
+      <img src="profileimg/man4.png" style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px;">
+      <p style="margin-top: 10px;">Adaeze Ajomiwe</p>
+    </div>
+    <div style="flex: 0 0 auto; width: 250px; background: white; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
+      <img src="profileimg/man5.png" style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px;">
+      <p style="margin-top: 10px;">Anthony Ijeoma</p>
+    </div>
+    <div style="flex: 0 0 auto; width: 250px; background: white; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
+      <img src="profileimg/man6.png" style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px;">
+      <p style="margin-top: 10px;">Teni Adebayo</p>
+    </div>
+    <div style="flex: 0 0 auto; width: 250px; background: white; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
+      <img src="profileimg/mna1.png" style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px;">
+      <p style="margin-top: 10px;">Gabriel Obaloluwa</p>
+    </div>
+    
+  </div>
+</section>
+<section class="footer-section">
+  <h1 class="h5">copyright@2025</h1>
+ </section>
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const teamSlider = document.getElementById("teamSlider");
+
+    setInterval(() => {
+      if (teamSlider) {
+        teamSlider.scrollBy({ left: 270, behavior: 'smooth' });
+
+        // Loop back if at end
+        if (
+          teamSlider.scrollLeft + teamSlider.clientWidth >= teamSlider.scrollWidth - 1
+        ) {
+          teamSlider.scrollTo({ left: 0, behavior: 'smooth' });
+        }
+      }
+    }, 3000); // scroll every 3 secs
+  });
+</script>
+</body>
+</html>

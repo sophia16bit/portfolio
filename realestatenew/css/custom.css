@@ -1,0 +1,388 @@
+.navbar .container-fluid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.navbar-brand {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.slider-container-fluid {
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.slider-container-fluid .row {
+  flex-wrap: nowrap;
+}
+
+.slider-container-fluid .col-md-3 {
+  flex: 0 0 auto;
+  width: 300px;
+}
+
+
+.slide-menu {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #f8f9fa;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+  z-index: 2000;
+}
+
+.slide-menu a {
+  padding: 10px 25px;
+  text-decoration: none;
+  font-size: 20px;
+  color: #333;
+  display: block;
+  transition: 0.3s;
+}
+
+.slide-menu a:hover {
+  color: #007bff;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 36px;
+  text-decoration: none;
+}
+
+
+
+/* .close-btn {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  font-size: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+} */
+
+/* HERO SECTION FIXES */
+.card {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-img {
+  filter: blur(1px) brightness(0.9);
+  object-fit: cover;
+  height: 100%;
+  width: 100%;
+  max-height: 100vh;
+}
+
+.card-img-overlay {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  height: 100%;
+  width: 100%;
+}
+
+.card-img-overlay h1 {
+  font-size: 2.5rem;
+  color: white;
+}
+
+.card-img-overlay p {
+  font-size: 1.2rem;
+  color: white;
+}
+
+ .bi {
+  color: blue;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  justify-content: center;
+}
+
+.bi:hover {
+  color: red;
+  transform: scale(1.2);
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+    .text-shadow {
+      text-shadow: 8px 8px 6px rgba(0, 0, 0, 0.8);
+    }
+   
+#location{
+  color: black;
+}
+/* #glow:hover {
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.8);
+  transition: box-shadow 0.3s ease;
+} */
+.hover-effect {
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 15px;
+}
+
+.hover-effect:hover,
+.hover-effect:active {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0, 123, 255, 0.6);
+}
+.text-effect{
+  cursor: pointer;
+   transition: transform 0.3s ease;
+}
+.text-effect:hover,
+.text-effect:active{
+  transform: scale(1.05);
+  color:  red;
+}
+.slider-container-fluid {
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 20px 0;
+  scroll-behavior: smooth;
+}
+
+.slider-track {
+  display: flex;
+  gap: 1rem;
+  animation: scroll-cards 30s linear infinite;
+}
+
+.slider-container-fluid:hover .slider-track {
+  animation-play-state: paused;
+}
+#mynavh{
+ height: 150px; /* Set to whatever you like */
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+#mybutton{
+  background-color:  #002244;
+}
+#mybutton:hover{
+transform: scale(1.05);
+  background-color: rgb(172, 172, 13);
+}
+     .location-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 30px;
+}
+
+.location-card {
+  display: flex;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.2s ease;
+  background-color: #fff;
+  height: 100px;
+}
+
+.location-card:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.location-card img {
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.location-info {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.location-info h3 {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.location-info p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+.location-section {
+  background-color: beige ;
+  padding: 100px 0;
+  margin-top: 40px;
+}
+
+.location-container {
+  width:100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.location-container h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  text-align: center;
+  color: #333;
+}
+  .about-section {
+  background-color: rgba(0, 0, 0, 0.5);
+ background-image: url("images/beach.png"); 
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+}
+
+.about-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+   background-color: rgba(0, 0, 0, 0.5);
+  background-image: url();
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+}
+
+.about-card {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+}
+
+.about-card h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.about-card p {
+  line-height: 1.6;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.read-more-btn {
+  display: inline-block;
+  background-color: #002244; /* Your brand color */
+  color: white;
+  padding: 10px 24px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+}
+/* team section */
+.team-section {
+  background: #f9f9f9;
+  padding: 60px 30px;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.team-heading {
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.team-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-container {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  gap: 20px;
+  padding: 20px 0;
+  max-width: 90%;
+}
+
+.profile-card {
+  background: white;
+  border-radius: 8px;
+  padding: 10px;
+  width: 220px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  flex: 0 0 auto;
+  text-align: center;
+}
+
+.profile-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.profile-card p {
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+.scroll-btn {
+  position: absolute;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+  transition: 0.3s;
+}
+
+.scroll-btn:hover {
+  background: #eee;
+}
+
+.scroll-btn.left {
+  left: -20px;
+}
+
+.scroll-btn.right {
+  right: -20px;
+}
+footer a:hover {
+  color: #ffc107 !important;
+  text-decoration: underline;
+  
+}
+
+footer i {
+  font-size: 20px;
+}

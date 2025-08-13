@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    /* Navbar */
+.navbar {
+  background: white;
+  padding: 20px 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+/* Hero Section */
+.hero {
+  background: url('images/banner.png') center/cover no-repeat;
+  color: white;
+  text-align: center;
+  padding: 120px 20px;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+.hero-btn {
+  background: #1E90FF;
+  padding: 12px 25px;
+  border-radius: 6px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+</style>
+<body>
+    <!-- ✅ Navbar -->
+<nav class="navbar">
+  <div class="container">
+    <a href="#" class="logo"> <img src="images/logo.png" class="img-fluid rounded-circle"  alt="">RealtEase</a>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Properties</a></li>
+      <li><a href="#">Agents</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ✅ Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Find Your Dream Home</h1>
+    <p>Discover luxury listings, expert agents, and more.</p>
+    <a href="/properties" class="hero-btn">Browse Properties</a>
+  </div>
+</section>
+
+</body>
+</html>/* NAVBAR FIXES */
+.navbar .container-fluid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.navbar-brand {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+/* HERO SECTION FIXES */
+.card {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-img {
+  filter: blur(1px) brightness(0.9);
+  object-fit: cover;
+  height: 100%;
+  width: 100%;
+  max-height: 100vh;
+}
+
+.card-img-overlay {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  height: 100%;
+  width: 100%;
+}
+
+.card-img-overlay h1 {
+  font-size: 2.5rem;
+  color: white;
+}
+
+.card-img-overlay p {
+  font-size: 1.2rem;
+  color: white;
+}
+ .bi {
+  color: blue;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  justify-content: center;
+}
+
+.bi:hover {
+  color: red;
+  transform: scale(1.2);
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}

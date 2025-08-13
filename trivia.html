@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Science Trivia Quiz</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff6ec4 0%, #7873f5 100%);
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .navbar {
+      background-color: rgba(0, 0, 0, 0.3);
+    }
+
+    #quiz-container {
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 15px;
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 2rem;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+    }
+
+    #question {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .answer-btn {
+      width: 100%;
+      margin: 0.5rem 0;
+      font-size: 1.1rem;
+      transition: background-color 0.3s;
+    }
+
+    .answer-btn.correct {
+      background-color: #28a745 !important;
+      color: white;
+    }
+
+    .answer-btn.wrong {
+      background-color: #dc3545 !important;
+      color: white;
+    }
+
+    #next-btn {
+      margin-top: 1.5rem;
+      width: 100%;
+    }
+
+    #score {
+      text-align: center;
+      font-size: 1.2rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+     <div class="w-100 text-center d-flex justify-content-center align-items-center gap-2">
+  <img src="images/logo.png" alt="Logo" class="rounded-circle" style="width: 55px; height:55px;" />
+  <a class="navbar-brand fw-bold text-white m-0" href="#">Science Trivia</a>
+</div>
+
+    </div>
+  </nav>
+
+  <!-- Quiz Container -->
+  <div id="quiz-container" class="text-center text-white">
+    <div id="question">Loading question...</div>
+    <div id="answers" class="d-grid gap-2">
+      
+    </div>
+    <button id="next-btn" class="btn btn-primary mt-3" disabled>Next Question</button>
+    <div id="score"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "What planet is known as the Red Planet?",
+        answers: [
+          { text: "Earth", correct: false },
+          { text: "Mars", correct: true },
+          { text: "Jupiter", correct: false },
+          { text: "Venus", correct: false }
+        ]
+      },
+      {
+        question: "What gas do plants absorb from the air?",
+        answers: [
+          { text: "Oxygen", correct: false },
+          { text: "Carbon Dioxide", correct: true },
+          { text: "Nitrogen", correct: false },
+          { text: "Hydrogen", correct: false }
+        ]
+      },
+      {
+        question: "What is the boiling point of water?",
+        answers: [
+          { text: "90°C", correct: false },
+          { text: "100°C", correct: true },
+          { text: "120°C", correct: false },
+          { text: "80°C", correct: false }
+        ]
+      },
+      {
+        question: "Which part of the body pumps blood?",
+        answers: [
+          { text: "Lungs", correct: false },
+          { text: "Kidneys", correct: false },
+          { text: "Heart", correct: true },
+          { text: "Liver", correct: false }
+        ]
+      },
+      {
+        question: "What is H2O?",
+        answers: [
+          { text: "Salt", correct: false },
+          { text: "Water", correct: true },
+          { text: "Hydrogen Peroxide", correct: false },
+          { text: "Oxygen", correct: false }
+        ]
+      },
+      {
+        question: "How many bones are in the human body?",
+        answers: [
+          { text: "206", correct: true },
+          { text: "205", correct: false },
+          { text: "201", correct: false },
+          { text: "209", correct: false }
+        ]
+      },
+      {
+        question: "What is the center of an atom called?",
+        answers: [
+          { text: "Electron", correct: false },
+          { text: "Nucleus", correct: true },
+          { text: "Proton", correct: false },
+          { text: "Neutron", correct: false }
+        ]
+      },
+      {
+        question: "What force pulls things to Earth?",
+        answers: [
+          { text: "Magnetism", correct: false },
+          { text: "Friction", correct: false },
+          { text: "Gravity", correct: true },
+          { text: "Inertia", correct: false }
+        ]
+      },
+      {
+        question: "What organ helps us breathe?",
+        answers: [
+          { text: "Heart", correct: false },
+          { text: "Liver", correct: false },
+          { text: "Lungs", correct: true },
+          { text: "Brain", correct: false }
+        ]
+      },
+      {
+        question: "Which vitamin comes from sunlight?",
+        answers: [
+          { text: "Vitamin A", correct: false },
+          { text: "Vitamin D", correct: true },
+          { text: "Vitamin C", correct: false },
+          { text: "Vitamin B", correct: false }
+        ]
+      }
+    ];
+
+    const questionElement = document.getElementById('question');
+    const answersContainer = document.getElementById('answers');
+    const nextButton = document.getElementById('next-btn');
+    const scoreElement = document.getElementById('score');
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    function startQuiz() {
+      currentQuestionIndex = 0;
+      score = 0;
+      scoreElement.textContent = '';
+      nextButton.textContent = 'Next Question';
+      showQuestion();
+    }
+
+    function showQuestion() {
+      resetState();
+      let currentQuestion = questions[currentQuestionIndex];
+      questionElement.textContent = currentQuestion.question;
+
+      currentQuestion.answers.forEach(answer => {
+        const button = document.createElement('button');
+        button.classList.add('btn', 'btn-outline-light', 'answer-btn');
+        button.textContent = answer.text;
+        if (answer.correct) {
+          button.dataset.correct = answer.correct;
+        }
+        button.addEventListener('click', selectAnswer);
+        answersContainer.appendChild(button);
+      });
+    }
+
+    function resetState() {
+      nextButton.disabled = true;
+      while (answersContainer.firstChild) {
+        answersContainer.removeChild(answersContainer.firstChild);
+      }
+    }
+
+    function selectAnswer(e) {
+      const selectedBtn = e.target;
+      const correct = selectedBtn.dataset.correct === 'true';
+
+      if (correct) {
+        selectedBtn.classList.add('correct');
+        score++;
+      } else {
+        selectedBtn.classList.add('wrong');
+      }
+
+      Array.from(answersContainer.children).forEach(button => {
+        button.disabled = true;
+        if (button.dataset.correct === 'true') {
+          button.classList.add('correct');
+        }
+      });
+
+      nextButton.disabled = false;
+      updateScore();
+    }
+
+    function updateScore() {
+      scoreElement.textContent = `Score: ${score} / ${questions.length}`;
+    }
+
+    nextButton.addEventListener('click', () => {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < questions.length) {
+        showQuestion();
+      } else {
+        showFinalScore();
+      }
+    });
+
+    function showFinalScore() {
+      resetState();
+      questionElement.textContent = '🎉 You’ve completed the quiz!';
+      scoreElement.textContent = `Your final score is ${score} out of ${questions.length}.`;
+      nextButton.textContent = 'Play Again';
+      nextButton.disabled = false;
+      nextButton.addEventListener('click', startQuiz, { once: true });
+    }
+
+    startQuiz();
+  </script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<section>
+  <footer class=" text-white text-center">
+  <hr class="border-dark w-80 mx-auto" />
+  <p class="mb-1">Created by <strong>Sophia Samuel</strong></p>
+  <p class="mb-1">
+    📧 <a href="mailto:sophiaoyins@gmail.com" class="text-dark text-decoration-none">sophiaoyins@gmail.com</a>
+  </p>
+  <p class="mb-3">
+    📞 <a href="tel:+2348101577094" class="text-dark text-decoration-none">+234 810 157 7094</a>
+  </p>
+</footer>
+
+
+</body>
+</html>

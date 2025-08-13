@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nevada Homes</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/custom.css">
+  <script src="js/script.js"></script>
+  <!-- <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"> -->
+</head>
+<body style="background-color: beige; font-family: sans-serif;">
+
+<nav class="navbar navbar-light bg-light position-relative" id="mynavh" >
+  <div class="container-fluid">
+
+    <!-- Left: Hamburger -->
+   <button class="navbar-toggler" type="button" onclick="toggleMenu()">
+  <span class="navbar-toggler-icon"></span>
+</button>
+
+
+    <!-- Center: Logo/Brand (always centered) -->
+    <a class="navbar-brand navbar-center" href="#">
+      <img src="images/logo.png" alt="Logo"  class="rounded-circle me-1"
+     style="width: 100px; height: 100px; object-fit: cover;">
+      Nevada Homes
+    </a>
+
+    <!-- Right: Contact button -->
+    <a href="#contact" class="btn ">
+      <i style="font-size: 40px;" class="bi bi-person" ></i>
+    </a>
+  </div>
+
+  <!-- Dropdown Menu -->
+ <!-- Slide-out Menu -->
+<div id="slideMenu" class="slide-menu">
+  <button class="close-btn" onclick="toggleMenu()">&times;</button>
+  <a class="nav-link" href="index.html">Home</a>
+  <a class="nav-link" href="about us.html">About</a>
+  <a class="nav-link" href="apply.html">Apply as an agent</a>
+  <a class="nav-link" href="properties.html">Properties</a>
+  <a class="nav-link" href="contact.html">Contact Us</a>
+  <a class="nav-link" href="login.html">Register</a>
+</div>
+
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+             <div class="card text-white">
+    <img src="images/banner.png" class="card-img" alt="Background" style="min-height: 100vh;
+ ">
+
+    <div class="card-img-overlay d-flex flex-column justify-content-center align-items-center text-center">
+      <h1 class="text-shadow">Nevada Homes — Where Your Dream Home Becomes Reality</h1>
+      <p class="text-shadow">We help you find your place, invest and build wealth in lagos</p>
+     
+     </div>
+       </div>
+        </div>
+    </div>
+ 
+</div>
+
+  <div class="container" style=" font-family: serif;">
+     <div class="row ms-3 mt-5 " >
+          <div class="col-md-12">
+          <h1 class="title" >
+                  <p style="text-align: center;" >🔥 Hot Lagos Deals, Every Saturday!</p>
+                  <p style="font-size: small; text-align: center;">Luxury Apartments for Rent at Unbeatable Prices — Your Budget Will Thank You.</p>
+                </h1>
+          </div>
+          </div>
+          <!-- <div class="row"> -->
+          <div class="slider-container-fluid"  style="display: flex; overflow-x: scroll;">
+  <div class="row flex-nowrap">
+            <div class="row" >
+              <div class="slider-track">
+               
+                <div class="col-md-3">
+            <div class="position-relative">
+           <a href="properties.html"> 
+            <img src="imageforrow2/promo1.png" alt="" class="img-fluid rounded hover-effect"  >
+           </a>
+           <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">For sale</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2" style="font-size: 40px;">8,000,000 <i class="bi bi-heart-fill"></i></div> 
+            </div>
+
+           <small style="color: red;"></small>
+            <h3 class="text-effect"> Zion Homes</h3>
+            <p> Affordable 1-bedroom self-contained <br> units in a fenced compound. <br> Great for singles or rental income.</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect"> ayobo</small>
+            
+          
+         
+         </div>
+         
+         <div class="col-md-3">
+            <div class="position-relative">
+           <a href="#"> 
+            <img src="imageforrow2/promo2.png" alt="" class="img-fluid rounded hover-effect" class="img-fluid">
+           </a>
+           <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">For sale</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2" style="font-size: 40px;">10,000,000<i class="bi bi-heart-fill"></i></div> 
+            </div>
+
+           <small style="color: red;"></small>
+            <h3 class="text-effect">BrightNest Homes</h3>
+            <p> 3-bedroom bungalow <br> with tiled floors,<br> borehole water, and prepaid meter.</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect">Epe</small>
+            
+          
+         
+         </div>
+
+         <div class="col-md-3">
+            <div class="position-relative">
+           <a href="#"> 
+            <img src="imageforrow2/promo3.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+           <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">For sale</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2" style="font-size: 40px;">12,000,000 <i class="bi bi-heart-fill"></i></div> 
+            </div>
+
+           <small style="color: red;"></small>
+            <h3 class="text-effect">Eden Homes</h3>
+            <p>2-bedroom flat <br> in a gated estate with basic amenities. <br> Suitable for small families or retirees.</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect"> alagbado</small>
+            
+          
+         
+         </div>
+
+         <div class="col-md-3">
+            <div class="position-relative">
+           <a href="#"> 
+            <img src="imageforrow2/promo4.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+           <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">For sale</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2" style="font-size: 40px;">17,000,000 <i class="bi bi-heart-fill"></i></div> 
+            </div>
+
+           <small style="color: red;"></small>
+            <h3 class="text-effect"> Sunrise Villa</h3>
+            <p>Spacious 4-bedroom house <br> with parking space <br>and fenced compound. <br> Needs light finishing.</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect"> ikorodu</small>
+            
+          
+         
+         </div>
+          <div class="col-md-3">
+            <div class="position-relative">
+           <a href="#"> 
+            <img src="imageforrow2/promo5.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+           <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">For sale</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2" style="font-size: 40px;">11,000,000 <i class="bi bi-heart-fill"></i></div> 
+            </div>
+
+           <small style="color: red;"></small>
+            <h3 class="text-effect">Royal Heights</h3>
+            <p>3-bedroom flat <br> with POP ceilings, tiled floors, <br> and borehole water system.</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect"> Abule Egba</small>
+            
+          
+         
+         </div>
+          <div class="col-md-3">
+            <div class="position-relative">
+           <a href="#"> 
+            <img src="imageforrow2/promo6.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+           <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">For sale</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2" style="font-size: 40px;">15,000,000 <i class="bi bi-heart-fill"></i></div> 
+            </div>
+
+           <small style="color: red;"></small>
+            <h3 class="text-effect">Harmony Court</h3>
+            <p>Cozy 2-bedroom bungalow <br> in a secured mini-estate,<br> perfect for first-time buyers.</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect">ikorodu</small>
+            
+          
+         
+         </div>
+          <div class="col-md-3">
+            <div class="position-relative">
+           <a href="#"> 
+            <img src="imageforrow2/promo7.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+           <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">For sale</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2" style="font-size: 40px;">14,000,000 <i class="bi bi-heart-fill"></i></div> 
+            </div>
+
+           <small style="color: red;"></small>
+            <h3 class="text-effect">Graceview flat</h3>
+            <p>Modern 2-bedroom apartment <br> in a fast-developing area. <br> Great for investment.</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect">ibeju-lekki</small>
+            
+          
+         
+         </div>
+          <div class="col-md-3">
+            <div class="position-relative">
+           <a href="#"> 
+            <img src="imageforrow2/promo8.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+           <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">For sale</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2" style="font-size: 40px;">18,000,000 <i class="bi bi-heart-fill"></i></div> 
+            </div>
+
+           <small style="color: red;"></small>
+            <h3 class="text-effect">Palm Ridge</h3>
+            <p>Affordable 3-bedroom <br>semi-detached house <br>with access road and steady power.</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect"> badagry</small>
+            
+          
+         
+        
+         </div>
+            </div>
+              </div>
+               </div>
+
+               <!-- row two -->
+                <div class="row-ms-3 mt-5 " >
+          <div class="col-md-12">
+          <h1 class="title" >
+                  <p style="text-align: center;" >Top Rental Properties in the Market</p>
+                  <p style="font-size: small; text-align: center;">check out some of the best properties for rent in lagos <strong style="color: red;"> NOW!!!</strong></p>
+                </h1>
+          </div>
+          </div>
+
+               <div class="row">
+                <div class="col-md-3 p-2">
+
+           <div class="position-relative">
+                    <a href="#"> 
+            <img src="imageforrow2/rent1.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+               <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">For Rent</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2"
+            style="font-size: 40px;">#280,000 <i class="bi bi-heart-fill"></i></div>
+           </div>
+           <small style="color: red;"></small>
+            <h3 class="text-effect">Rose Court Apartments</h3>
+            <p> A clean 1-bedroom mini flat in a secure compound, close to UNILAG and BRT routes. Ideal for students and young professionals.</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect"> yaba</small>
+            
+            </div>
+
+           <div class="col-md-3 p-2">
+
+           <div class="position-relative">
+                    <a href="#"> 
+            <img src="imageforrow2/rent2.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+               <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">For Rent</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2"
+            style="font-size: 40px;">#450,000 <i class="bi bi-heart-fill"></i></div>
+           </div>
+           <small style="color: red;">maisonette</small>
+            <h3 class="text-effect"> Peace Villa</h3>
+            <p>A Luxurious 2-bedroom apartment in a peaceful neighborhood. Great for small families or roommates.</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect">Egbeda</small>
+            
+            </div>
+
+             <div class="col-md-3 p-2">
+
+           <div class="position-relative">
+                    <a href="#"> 
+            <img src="imageforrow2/p6.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+               <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">For Rent</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2"
+            style="font-size: 40px;">#3,000,000 <i class="bi bi-heart-fill"></i></div>
+           </div>
+           <small style="color: red;">detached</small>
+            <h3 class="text-effect">The Coastal Retreat</h3>
+            <p>Spacious 4-bedroom duplex with modern finishes, a home office, and close proximity to the beach.</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect"> Lekki Phase 2</small>
+            
+            </div>
+
+            <div class="col-md-3 p-2">
+
+           <div class="position-relative">
+                    <a href="#"> 
+            <img src="imageforrow2/p1.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+               <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">For Rent</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2"
+            style="font-size: 40px;">#2,000,000 <i class="bi bi-heart-fill"></i></div>
+           </div>
+           <small style="color: red;">detached</small>
+            <h3 class="text-effect">The Garden Villa</h3>
+            <p>Charming 3-bedroom bungalow set in a lush garden, offering tranquility and privacy.
+
+</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect"> Ikeja GRA</small>
+             
+
+          </div>
+          
+            </div>   
+            <div class="text-center mt-4">
+  <a href="#" class="btn btn-primary btn-lg" id="mybutton"><i class="bi bi-arrow-right-circle-fill"></i>
+    Browse Properties for Rent
+  </a>
+</div>
+
+            <!-- end of row 2 -->
+
+            <!-- row three -->
+                             <div class="row-ms-3 mt-5 " >
+          <div class="col-md-12">
+          <h1 class="title" >
+                  <p style="text-align: center;" >Start living in Lagos Finest Serviced Apartments</p>
+                  <p style="font-size: small; text-align: center;">Rent Beautifully, Fully furnished
+                    and serviced apartments for short stays in the best locations in Lagos</p>
+                </h1>
+          </div>
+          </div>
+
+               <div class="row">
+                <div class="col-md-4 p-2">
+
+           <div class="position-relative">
+                    <a href="#"> 
+            <img src="imageforrow2/rent3.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+               <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">Short stays</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2"
+            style="font-size: 40px;">#150,000 <i class="bi bi-heart-fill"></i></div>
+           </div>
+           <small style="color: red;"></small>
+            <h3 class="text-effect"> UrbanNest Studios</h3>
+            <p> Furnished self-contained studio apartment in a gated mini-estate. Stylish and compact for remote workers or bachelors.</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect"> Lekki Phase 1</small>
+            
+            </div>
+
+           <div class="col-md-4 p-2">
+
+           <div class="position-relative">
+                    <a href="#"> 
+            <img src="imageforrow2/rent4.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+               <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">Short Stays</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2"
+            style="font-size: 40px;">#250,000 <i class="bi bi-heart-fill"></i></div>
+           </div>
+           <small style="color: red;">detached</small>
+            <h3 class="text-effect">Green Haven Lodge</h3>
+            <p> 2-bedroom bungalow for rent, spacious rooms, and calm environment. Perfect for young families. </p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect"> Victoria Island</small>
+            
+            </div>
+
+             <div class="col-md-4 p-2">
+
+           <div class="position-relative">
+                    <a href="#"> 
+            <img src="imageforrow2/seviced1.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+               <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">Short Stays</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2"
+            style="font-size: 40px;">#500,000 <i class="bi bi-heart-fill"></i></div>
+           </div>
+           <small style="color: red;">detached</small>
+            <h3 class="text-effect">The Coastal Retreat</h3>
+            <p>Spacious 3-bedroom duplex with modern finishes, a home office, and close proximity to the beach.</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect"> Lekki Phase 2</small>
+            
+            </div>
+
+           
+          
+            
+            </div>   
+            <div class="text-center mt-4">
+  <a href="#" class="btn btn-primary btn-lg" id="mybutton"><i class="bi bi-arrow-right-circle-fill"></i>
+    Browse Our Serviced Apartments
+  </a>
+</div>
+   <!-- end of row 3 -->
+
+   <!-- row 4 -->
+    <div class="row-ms-3 mt-5 " >
+          <div class="col-md-12">
+          <h1 class="title" >
+                  <p style="text-align: center;" >Finest Luxury</p>
+                  <p style="font-size: small; text-align: center;">check out some of the best properties for rent in lagos <strong style="color: red;"> NOW!!!</strong></p>
+                </h1>
+          </div>
+          </div>
+
+               <div class="row">
+                <div class="col-md-6 p-2">
+
+           <div class="position-relative">
+                    <a href="#"> 
+            <img src="imageforrow2/p3.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+               <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">For Sale</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2"
+            style="font-size: 40px;">#25,000,000 <i class="bi bi-heart-fill"></i></div>
+           </div>
+           <small style="color: red;">terraced</small>
+            <h3 class="text-effect">The Azure Haven</h3>
+            <p> A contemporary 4-bedroom duplex with a rooftop terrace, smart home features, and a private garden.</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect"> Lekki Phase 1</small>
+            
+            </div>
+
+           <div class="col-md-6 p-2">
+
+           <div class="position-relative">
+                    <a href="#"> 
+            <img src="imageforrow2/p2.png" alt="" class="img-fluid rounded hover-effect" >
+           </a>
+               <div class="position-absolute top-0 start-0 text-white p-2 bg-opacity-50"> 
+            <span class="badge bg-dark px-2 py-1">For Sale</span>
+           <span class="badge bg-danger px-2 py-1">Featured</span>
+           </div> 
+           <div class="position-absolute  bottom-0 start-0  text-white p-2"
+            style="font-size: 40px;">#55,000,000 <i class="bi bi-heart-fill"></i></div>
+           </div>
+           <small style="color: red;">detached</small>
+            <h3 class="text-effect">The Royal Court</h3>
+            <p> Luxurious 5-bedroom detached house with a swimming pool, gym, and expansive living spaces.</p>
+            <i class="bi bi-geo-alt" id="location"></i><small class="text-effect"> Victoria Island</small>
+            
+            </div>
+
+           
+
+          
+            </div>  
+            <div class="text-center mt-4">
+  <a href="#" class="btn btn-primary btn-lg" id="mybutton"><i class="bi bi-arrow-right-circle-fill"></i>
+    Browse Our luxurious homes
+  </a>
+</div>
+             </div> 
+                  <!-- location side -->
+<section class="location-section">
+  <div class="location-container">
+    <div class="location-overlay">
+      
+                   <div class="location-grid">
+  <a href="/properties?location=ikoyi" class="location-card">
+    <img src="images/loc1.png" alt="Ikoyi">
+    <div class="location-info">
+      <h3>Ikoyi</h3>
+      <p class="text-effect">467 Properties</p>
+    </div>
+  </a>
+
+  <a href="/properties?location=banana-island" class="location-card">
+    <img src="images/loc2.png" alt="Banana Island">
+    <div class="location-info">
+      <h3>Banana Island</h3>
+      <p class="text-effect">53 Properties</p>
+    </div>
+  </a>
+ <a href="/properties?location=banana-island" class="location-card">
+    <img src="images/loc3.png" alt="Banana Island">
+    <div class="location-info">
+      <h3>Victoria Island</h3>
+      <p class="text-effect">53 Properties</p>
+    </div>
+  </a>
+ <a href="/properties?location=banana-island" class="location-card">
+    <img src="images/loc4.png" alt="Banana Island">
+    <div class="location-info">
+      <h3>Eko Atlantic</h3>
+      <p class="text-effect">53 Properties</p>
+    </div>
+  </a>
+ <a href="/properties?location=banana-island" class="location-card">
+    <img src="images/loc5.png" alt="Banana Island">
+    <div class="location-info">
+      <h3>Oniru</h3>
+      <p class="text-effect">53 Properties</p>
+    </div>
+  </a>
+ <a href="/properties?location=banana-island" class="location-card">
+    <img src="images/loc6.png" alt="Banana Island">
+    <div class="location-info">
+      <h3>Lekki</h3>
+      <p class="text-effect">53 Properties</p>
+    </div>
+  </a>
+ <a href="/properties?location=banana-island" class="location-card">
+    <img src="images/loc7.png" alt="Banana Island">
+    <div class="location-info">
+      <h3>Ikate</h3>
+      <p class="text-effect">53 Properties</p>
+    </div>
+  </a>
+ <a href="/properties?location=banana-island" class="location-card">
+    <img src="images/loc8.png" alt="Banana Island">
+    <div class="location-info">
+      <h3>Osapa</h3>
+      <p class="text-effect">53 Properties</p>
+    </div>
+  </a>
+ <a href="/properties" class="location-card">
+    <img src="images/loc9.png" alt="Banana Island">
+    <div class="location-info">
+      <h3>Chevron</h3>
+      <p class="text-effect">53 Properties</p>
+    </div>
+  </a>
+
+  <!-- Add more as needed -->
+</div>
+    </div>
+  </div>
+</section>
+<section class="about-section">
+  <div class="about-container">
+    <div class="about-card">
+      <h2>About Us</h2>
+      <p>At SOS Homes, we set out with a clear mission — to transform the housing experience in Lagos.
+We’re tackling the real estate challenges head-on by making home ownership and access easier for everyone.
+
+Whether you're a salary earner, a small business owner, or someone with a taste for luxury, <strong> SOS Homes offers affordable and premium housing solutions designed just for you.</strong></p>
+      <p>We believe that everyone deserves a place to call home — and we’re here to make your dream home possible, anywhere and everywhere.
+
+And it doesn’t stop there. <strong>If you share our passion for real estate and community impact, you can also join our team.</strong>
+At SOS Homes, we’re not just selling houses — we're reshaping the future of real estate in Lagos.</p>
+      <a href="about us.html" class="read-more-btn">Read More</a>
+    </div>
+  </div>
+</section>
+                </div>
+    
+     <!-- award section -->
+          <section style="background: #fff; padding: 60px 20px; text-align: center;">
+  <!-- Awards Header -->
+  <h2 style="font-size: 2.2rem; margin-bottom: 10px;">Awards</h2>
+  <p style="max-width: 700px; margin: 0 auto 40px;">
+    At Nevada Homes, we’re proud to be recognized for excellence. Our team’s dedication to trust, innovation, and service has earned us these honors in the Nigerian real estate space.
+  </p>
+
+  <!-- Real Award Photos -->
+  <div class="awards-photos" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 50px;">
+    <img src="images/award1.png" alt="Award Ceremony 1" style="width: 180px; height: 180px; object-fit: cover; border-radius: 12px;"> 
+    <img src="images/award2.png" alt="Award Ceremony 2" style="width: 180px; height: 180px; object-fit: cover; border-radius: 12px;">
+    <img src="images/award3.png" alt="Award Ceremony 3" style="width: 180px; height: 180px; object-fit: cover; border-radius: 12px;">
+    <img src="images/award4.png" alt="Award Ceremony 4" style="width: 180px; height: 180px; object-fit: cover; border-radius: 12px;">
+  </div>
+
+  <!-- Records -->
+  <h3 style="font-size: 1.8rem; margin-bottom: 10px;">We Set the Records</h3>
+  <p style="margin-bottom: 30px;">Our numbers speak for themselves</p>
+  
+  <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 30px; max-width: 900px; margin: 0 auto;">
+    <div>
+      <h4 style="font-size: 1.6rem;">1,500+</h4>
+      <p>Happy Clients</p>
+    </div>
+    <div>
+      <h4 style="font-size: 1.6rem;">₦250M+</h4>
+      <p>Transaction Volume</p>
+    </div>
+    <div>
+      <h4 style="font-size: 1.6rem;">800+</h4>
+      <p>Properties Sold</p>
+    </div>
+    <div>
+      <h4 style="font-size: 1.6rem;">3,000+</h4>
+      <p>Active Listings</p>
+    </div>
+    <div>
+      <h4 style="font-size: 1.6rem;">6 Awards</h4>
+      <p>of Excellence Won</p>
+    </div>
+  </div>
+</section>
+
+          <section style="padding: 40px 20px; background: #f9f9f9;">
+  <h2 style="text-align: center; font-size: 2rem; margin-bottom: 20px;">
+    Meet our Neighbourhood Specialists
+  </h2>
+
+  <div id="teamSlider" style="display: flex; overflow-x: auto; scroll-behavior: smooth; gap: 20px; padding: 10px;">
+    <!-- Card 1 -->
+    <div style="flex: 0 0 auto; width: 250px; background: white; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
+      <img src="profileimg/wman1.png" style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px;">
+      <p style="margin-top: 10px;">Kemi Adeyinka</p>
+    </div>
+    
+    <!-- Card 2 -->
+    <div style="flex: 0 0 auto; width: 250px; background: white; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
+      <img src="profileimg/man2.png" style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px;">
+      <p style="margin-top: 10px;">Ngonadi Uzoma</p>
+    </div>
+
+    <!-- Card 3 -->
+    <div style="flex: 0 0 auto; width: 250px; background: white; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
+      <img src="profileimg/man3.png" style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px;">
+      <p style="margin-top: 10px;">Peter Ogunremi</p>
+    </div>
+
+    <!-- Card 4 -->
+    <div style="flex: 0 0 auto; width: 250px; background: white; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
+      <img src="profileimg/man4.png" style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px;">
+      <p style="margin-top: 10px;">Adaeze Ajomiwe</p>
+    </div>
+    <div style="flex: 0 0 auto; width: 250px; background: white; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
+      <img src="profileimg/man5.png" style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px;">
+      <p style="margin-top: 10px;">Anthony Ijeoma</p>
+    </div>
+    <div style="flex: 0 0 auto; width: 250px; background: white; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
+      <img src="profileimg/man6.png" style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px;">
+      <p style="margin-top: 10px;">Teni Adebayo</p>
+    </div>
+    <div style="flex: 0 0 auto; width: 250px; background: white; border-radius: 10px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
+      <img src="profileimg/mna1.png" style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px;">
+      <p style="margin-top: 10px;">Gabriel Obaloluwa</p>
+    </div>
+    
+  </div>
+</section>
+
+<!-- footer <section></section> -->
+<footer class="bg-dark text-light pt-5 pb-4">
+  <div class="container">
+    <div class="row">
+
+      <!-- About & Contact Info -->
+      <div class="col-md-3">
+        <h5 class="mb-3">Nevada Homes</h5>
+        <p>Your trusted partner in real estate.</p>
+        <p><i class="bi bi-telephone-fill"></i> +234 810 157 7094</p>
+        <p><i class="bi bi-telephone-fill"></i> +234 703 324 6298</p>
+        <p><i class="bi bi-envelope-fill"></i> info@nevadahomes.com</p>
+        <p><i class="bi bi-geo-alt-fill"></i> 35 modupe akaji/ ikoyi, Lagos.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-2">
+        <h5 class="mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-decoration-none text-light">Home</a></li>
+          <li><a href="about us.html" class="text-decoration-none text-light">About Us</a></li>
+          <li><a href="properties.html" class="text-decoration-none text-light">Properties</a></li>
+          <li><a href="contact.html" class="text-decoration-none text-light">Contact</a></li>
+          <li><a href="#" class="text-decoration-none text-light">FAQs</a></li>
+          <li><a href="#" class="text-decoration-none text-light">Find an Agent</a></li>
+        </ul>
+      </div>
+
+      <!-- Careers -->
+      <div class="col-md-3">
+        <h5 class="mb-3">Join Our Team</h5>
+        <p>Build a career in real estate with Nevada Homes.</p>
+        <a href="apply.html" class="btn btn-outline-light btn-sm">Apply Now</a>
+      </div>
+
+      <!-- Verified Info -->
+      <div class="col-md-2">
+        <h5 class="mb-3">Verified By</h5>
+        <p>State License Authority</p>
+        <img src="imageforrow2/badge.png" alt="License Badge" style="width: 80px;">
+      </div>
+
+      <!-- Social Icons -->
+      <div class="col-md-2 text-md-end mt-3 mt-md-0">
+        <h5 class="mb-3">Connect</h5>
+        <a href="#" class="text-light me-2"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="text-light me-2"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="text-light me-2"><i class="bi bi-linkedin"></i></a>
+        <a href="#" class="text-light"><i class="bi bi-twitter-x"></i></a>
+      </div>
+
+    </div>
+
+    <hr class="bg-light mt-4">
+    <div style="background-color: #007bff;">
+      <div class="text-center bg-dark">
+      <p class="mb-0">&copy; 2025 Nevada Homes. All rights reserved.</p>
+    </div>
+    </div>
+  </div>
+</footer>
+
+
+
+
+      
+
+<!-- <script src="https://cdn.tailwindcss.com"></script> -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

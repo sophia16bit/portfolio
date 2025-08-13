@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chioma's Birthday Gift</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+  body {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    margin: 0;
+    padding: 20px;
+  }
+  #home {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  #toggle-message-btn {
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 10px rgba(255,75,43,0.6);
+    transition: background 0.3s ease;
+    margin-bottom: 20px;
+  }
+  #toggle-message-btn:hover {
+    background: linear-gradient(45deg, #ff4b2b, #ff416c);
+  }
+  #home-message {
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 20px;
+    border-radius: 15px;
+    line-height: 1.5;
+    font-size: 1.1rem;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.25);
+    user-select: none;
+    white-space: pre-wrap;
+    display: none;
+  }
+  /* Chioma Moments container */
+  #chioma-moments {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto 40px auto;
+  }
+  /* Card styles */
+  .flip-card {
+    background-color: transparent;
+    perspective: 1000px;
+    cursor: pointer;
+  }
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    border-radius: 15px;
+    user-select: none;
+  }
+  .flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+  .flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 220px;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    box-sizing: border-box;
+  }
+  .flip-card-front {
+    font-size: 3.5rem;
+    font-weight: 800;
+    user-select: none;
+  }
+  /* Each card front has unique gradient background & text color */
+  .front-1 { background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); color: #4a0256; }
+  .front-2 { background: linear-gradient(135deg, #fbc7a4 0%, #ffddcd 100%); color: #6a4a00; }
+  .front-3 { background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); color: #052f5f; }
+  .front-4 { background: linear-gradient(135deg, #fccb90 0%, #d57eeb 100%); color: #47006a; }
+  /* Back side styling */
+  .flip-card-back {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: #fff;
+    transform: rotateY(180deg);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+    user-select: text;
+  }
+  /* Business ideas section */
+  #business-ideas {
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.25);
+  }
+  #business-ideas h2 {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+  #idea-input-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+  #idea-input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border-radius: 30px;
+    border: none;
+    font-size: 1rem;
+  }
+  #add-idea-btn {
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 10px rgba(255,75,43,0.6);
+    transition: background 0.3s ease;
+  }
+  #add-idea-btn:hover {
+    background: linear-gradient(45deg, #ff4b2b, #ff416c);
+  }
+  ul#ideas-list {
+    list-style: none;
+    padding-left: 0;
+  }
+  ul#ideas-list li {
+    background: rgba(255, 255, 255, 0.25);
+    margin-bottom: 8px;
+    padding: 10px 15px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  ul#ideas-list li.done {
+    text-decoration: line-through;
+    opacity: 0.6;
+  }
+  ul#ideas-list li button.done-btn {
+    background: #33cc33;
+    border: none;
+    color: white;
+    font-weight: 700;
+    border-radius: 15px;
+    cursor: pointer;
+    padding: 5px 10px;
+  }
+  ul#ideas-list li button.done-btn:hover {
+    background: #28a428;
+  }
+</style>
+</head>
+<body>
+
+<section id="home">
+  <h1>Chioma! 🎉</h1>
+  <button id="toggle-message-btn">That birthday msg 💌</button>
+
+  <p id="home-message">
+ Chiomaaaa 💜🌍
+
+      Happy birthday, my girl! 😭🎉
+      Omo, where do I even begin?
+
+      You're one of the most genuine souls I've ever met. You’ve got this energy — a mix of peace and chaos 😂 — and I just love the way you go around your things. You’re always thinking, always planning, always coming up with something new. Despite everything that came up between us, you were still there — encouraging me, checking in, and being so supportive. 🥹 Arghhh.
+
+      Honestly, I don’t even know how I’d be coping if we weren’t back together. My life would have been something else entirely. You’re the kind of person that makes things move — and you always stand out in everything. Goshhh 😭
+      I love you so much.
+
+      I love the way you love money 😂. I love the way you move, the way you plan, the way you improve everyday with that your cunning mind 😭 omo. But more than anything — I believe in you. Fully.
+
+      Thank you for always showing up. For being honest. For changing, growing, and still being so soft and supportive.
+
+      I can’t even explain how much I love you, or how much you mean to me (after him shaa 🌚). I'm genuinely so grateful to God that I met someone like you. You’re a rare breed, girl 😭. Not every human being is lucky enough to have a you, and I value that more than you know.
+      Besides, everything you were still strong, still standing, omoo😝. Car
+      I hope we grow together and forever, shaa.
+      But just know:
+      I’ve got you. Always.
+      I'll always be here for you 🥹 — to hear your voice, your noise, your cries, and your victories. 💗
+
+      Happy Birthday, my girl 💜✨
+  </p>
+</section>
+
+<section id="chioma-moments">
+  <!-- Cards will be injected by JS -->
+</section>
+
+<section id="business-ideas">
+  <h2>Chioma's Business Ideas 💡</h2>
+  <div id="idea-input-container">
+    <input type="text" id="idea-input" placeholder="Add a new business idea..." />
+    <button id="add-idea-btn">Add Idea</button>
+  </div>
+  <ul id="ideas-list"></ul>
+</section>
+
+<script>
+  // Letter toggle button
+  const toggleBtn = document.getElementById('toggle-message-btn');
+  const homeMessage = document.getElementById('home-message');
+  let letterVisible = false;
+
+  toggleBtn.addEventListener('click', () => {
+    letterVisible = !letterVisible;
+    homeMessage.style.display = letterVisible ? 'block' : 'none';
+    toggleBtn.textContent = letterVisible ? 'Hide My Letter 💌' : 'Read My Letter 💌';
+  });
+
+  // Cards data: emoji and array of quotes/messages for back side
+  const cardsData = [
+    {
+      emoji: "🌟",
+      frontClass: "front-1",
+      messages: [
+        "You shine brighter than any star in the sky. Keep glowing!",
+        "Remember, even stars have their darkest nights.",
+        "Your light inspires those around you every day.",
+        "Shine on, queen. The world needs your glow.",
+      ],
+    },
+    {
+      emoji: "🎨",
+      frontClass: "front-2",
+      messages: [
+        "Creativity flows through you like a river.",
+        "Paint your dreams with bold colors and fearless strokes.",
+        "Every masterpiece starts with a single brushstroke.",
+        "Let your imagination run wild and free.",
+      ],
+    },
+    {
+      emoji: "💼",
+      frontClass: "front-3",
+      messages: [
+        "Your hustle and grind will pay off big time.",
+        "Business ideas today, empires tomorrow.",
+        "Stay focused and your future will thank you.",
+        "Success is the sum of small efforts repeated daily.",
+      ],
+    },
+    {
+      emoji: "🌿",
+      frontClass: "front-4",
+      messages: [
+        "Growth takes time; be patient with yourself.",
+        "Like a plant, nurture your goals daily.",
+        "Roots are hidden but vital—so is your foundation.",
+        "Keep growing, keep thriving, keep shining.",
+      ],
+    },
+  ];
+
+  const chiomaMomentsContainer = document.getElementById('chioma-moments');
+
+  // Create cards elements and add event listeners for cycling messages
+  cardsData.forEach((card, index) => {
+    let messageIndex = 0;
+
+    // Create card elements
+    const cardDiv = document.createElement('div');
+    cardDiv.classList.add('flip-card');
+
+    const innerDiv = document.createElement('div');
+    innerDiv.classList.add('flip-card-inner');
+
+    const frontDiv = document.createElement('div');
+    frontDiv.classList.add('flip-card-front', card.frontClass);
+    frontDiv.textContent = card.emoji;
+
+    const backDiv = document.createElement('div');
+    backDiv.classList.add('flip-card-back');
+    backDiv.textContent = card.messages[messageIndex];
+
+    // Append front and back to inner
+    innerDiv.appendChild(frontDiv);
+    innerDiv.appendChild(backDiv);
+    cardDiv.appendChild(innerDiv);
+
+    // State: flipped or not, and which message index
+    let flipped = false;
+
+    cardDiv.addEventListener('click', () => {
+      // On click: flip the card (show back), and cycle message if already flipped
+      if (!flipped) {
+        // Flip to show back with first message
+        cardDiv.classList.add('flipped');
+        flipped = true;
+      } else {
+        // Cycle to next message
+        messageIndex = (messageIndex + 1) % card.messages.length;
+        backDiv.textContent = card.messages[messageIndex];
+      }
+    });
+
+    chiomaMomentsContainer.appendChild(cardDiv);
+  });
+
+  // Business ideas section logic
+  const addIdeaBtn = document.getElementById('add-idea-btn');
+  const ideaInput = document.getElementById('idea-input');
+  const ideasList = document.getElementById('ideas-list');
+
+  // Load ideas from localStorage
+  let businessIdeas = JSON.parse(localStorage.getItem('businessIdeas')) || [];
+
+  function renderIdeas() {
+    ideasList.innerHTML = '';
+    businessIdeas.forEach((idea, i) => {
+      const li = document.createElement('li');
+      li.textContent = idea.text;
+      if (idea.done) {
+        li.classList.add('done');
+      }
+      // Done button
+      const doneBtn = document.createElement('button');
+      doneBtn.textContent = idea.done ? "Undo" : "Done";
+      doneBtn.classList.add('done-btn');
+      doneBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        businessIdeas[i].done = !businessIdeas[i].done;
+        saveIdeas();
+        renderIdeas();
+      });
+      li.appendChild(doneBtn);
+      ideasList.appendChild(li);
+    });
+  }
+
+  function saveIdeas() {
+    localStorage.setItem('businessIdeas', JSON.stringify(businessIdeas));
+  }
+
+  addIdeaBtn.addEventListener('click', () => {
+    const val = ideaInput.value.trim();
+    if (val) {
+      businessIdeas.push({ text: val, done: false });
+      saveIdeas();
+      renderIdeas();
+      ideaInput.value = '';
+      ideaInput.focus();
+    }
+  });
+
+  // Initial render on load
+  renderIdeas();
+</script>
+
+</body>
+</html>

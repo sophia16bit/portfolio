@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daily Dish - Desserts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom scrollbar for cart */
+    #cart-items::-webkit-scrollbar {
+      width: 6px;
+    }
+    #cart-items::-webkit-scrollbar-thumb {
+      background-color: #FBBF24; /* Tailwind yellow-400 */
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="bg-cream font-sans min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-pinky shadow p-6 flex justify-between items-center">
+    <h1 class="text-3xl font-bold text-choc">Daily Dish</h1>
+    <button id="cart-btn" class="relative bg-choc text-cream px-4 py-2 rounded hover:bg-yellow-400 transition">
+      Cart (<span id="cart-count">0</span>)
+    </button>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-6xl mx-auto px-6 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+
+    <!-- Dessert Card Template -->
+    <template id="dessert-template">
+      <div class="bg-white rounded-lg shadow p-5 flex flex-col">
+        <img class="rounded-md mb-4 object-cover h-48 w-full" src="images/image-brownie-desktop.jpg" alt="dessert" />
+        <h2 class="text-xl font-semibold mb-2 text-choc"></h2>
+        <p class="text-gray-600 mb-4 flex-grow"></p>
+        <div class="flex justify-between items-center">
+          <span class="text-lg font-bold text-choc"></span>
+          <button class="bg-pinky text-choc px-3 py-1 rounded hover:bg-yellow-400 transition font-semibold add-to-cart">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </template>
+
+  </main>
+
+  <!-- Cart Sidebar -->
+  <aside id="cart-sidebar" class="fixed top-0 right-0 w-80 h-full bg-white shadow-lg transform translate-x-full transition-transform z-50 flex flex-col">
+    <header class="flex justify-between items-center p-4 border-b">
+      <h2 class="text-2xl font-bold text-choc">Your Cart</h2>
+      <button id="close-cart" class="text-choc text-2xl font-bold">&times;</button>
+    </header>
+    <div id="cart-items" class="flex-grow overflow-y-auto p-4 space-y-4">
+      <p class="text-gray-600">Your cart is empty.</p>
+    </div>
+    <footer class="p-4 border-t">
+      <div class="flex justify-between text-lg font-semibold text-choc mb-4">
+        <span>Total:</span>
+        <span id="cart-total">₦0</span>
+      </div>
+      <button id="checkout-btn" class="w-full bg-choc text-cream py-3 rounded hover:bg-yellow-400 transition font-bold">
+        Checkout
+      </button>
+    </footer>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden justify-center items-center z-60">
+    <div class="bg-white rounded-lg max-w-md w-full p-6">
+      <h3 class="text-2xl font-bold mb-4 text-choc">Checkout</h3>
+      <form id="checkout-form" class="space-y-4">
+        <input type="text" id="name" placeholder="Your Name" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pinky" />
+        <input type="tel" id="phone" placeholder="Phone Number" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pinky" />
+        <textarea id="address" placeholder="Delivery Address" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pinky resize-none"></textarea>
+        <button type="submit" class="w-full bg-choc text-cream py-3 rounded hover:bg-yellow-400 transition font-bold">Place Order</button>
+        <button type="button" id="cancel-checkout" class="w-full mt-2 text-choc hover:underline">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+<script>
+  // Desserts Data
+  const desserts = [
+    {
+      id: 1,
+      name: "Chocolate Fudge Cake",
+      desc: "Rich, moist chocolate cake topped with fudge frosting.",
+      price: 1500,
+      img: "images/image-brownie-desktop.jpg"
+    },
+    {
+      id: 2,
+      name: "Strawberry Cheesecake",
+      desc: "Creamy cheesecake with fresh strawberries on top.",
+      price: 2000,
+      img: "images/image-meringue-desktop.jpg"
+    },
+    {
+      id: 3,
+      name: "Lemon Tart",
+      desc: "Tangy lemon tart with a buttery crust.",
+      price: 1200,
+      img: "images/image-tiramisu-desktop.jpg"
+    },
+    {
+      id: 4,
+      name: "Cupcakes",
+      desc: "Colorful cupcakes with buttercream frosting.",
+      price: 800,
+      img: "images/image-waffle-desktop.jpg"
+    },
+    {
+      id: 5,
+      name: "Macarons",
+      desc: "Delicate French macarons in assorted flavors.",
+      price: 1800,
+      img: "https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      id: 6,
+      name: "Ice Cream Sundae",
+      desc: "Classic sundae with chocolate syrup and nuts.",
+      price: 1000,
+      img: "images/cheese.jpeg"
+    }
+  ];
+
+  const dessertContainer = document.querySelector('main');
+  const template = document.getElementById('dessert-template');
+  const cartBtn = document.getElementById('cart-btn');
+  const cartSidebar = document.getElementById('cart-sidebar');
+  const closeCartBtn = document.getElementById('close-cart');
+  const cartCount = document.getElementById('cart-count');
+  const cartItemsContainer = document.getElementById('cart-items');
+  const cartTotalEl = document.getElementById('cart-total');
+  const checkoutBtn = document.getElementById('checkout-btn');
+  const checkoutModal = document.getElementById('checkout-modal');
+  const cancelCheckoutBtn = document.getElementById('cancel-checkout');
+  const checkoutForm = document.getElementById('checkout-form');
+
+  let cart = [];
+
+  // Render desserts
+  function renderDesserts() {
+    desserts.forEach(dessert => {
+      const clone = template.content.cloneNode(true);
+      clone.querySelector('img').src = dessert.img;
+      clone.querySelector('img').alt = dessert.name;
+      clone.querySelector('h2').textContent = dessert.name;
+      clone.querySelector('p').textContent = dessert.desc;
+      clone.querySelector('span').textContent = `₦${dessert.price}`;
+      clone.querySelector('button').dataset.id = dessert.id;
+      dessertContainer.appendChild(clone);
+    });
+  }
+
+  // Render cart
+  function renderCart() {
+    cartItemsContainer.innerHTML = '';
+    if(cart.length === 0) {
+      cartItemsContainer.innerHTML = '<p class="text-gray-600">Your cart is empty.</p>';
+      cartCount.textContent = 0;
+      cartTotalEl.textContent = '₦0';
+      return;
+    }
+
+    cartCount.textContent = cart.reduce((acc, item) => acc + item.qty, 0);
+    let total = 0;
+    cart.forEach(item => {
+      total += item.qty * item.price;
+      const div = document.createElement('div');
+      div.className = 'flex justify-between items-center border-b pb-2';
+      div.innerHTML = `
+        <div>
+          <p class="font-semibold text-choc">${item.name} x${item.qty}</p>
+          <p class="text-sm text-gray-600">₦${item.price} each</p>
+        </div>
+        <button class="text-red-500 font-bold remove-btn" data-id="${item.id}">&times;</button>
+      `;
+      cartItemsContainer.appendChild(div);
+    });
+    cartTotalEl.textContent = `₦${total}`;
+  }
+
+  // Add to cart
+  function addToCart(id) {
+    const product = desserts.find(d => d.id === parseInt(id));
+    const existing = cart.find(item => item.id === product.id);
+    if(existing) {
+      existing.qty++;
+    } else {
+      cart.push({...product, qty:1});
+    }
+    renderCart();
+  }
+
+  // Remove from cart
+  function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== parseInt(id));
+    renderCart();
+  }
+
+  // Event Listeners
+  dessertContainer.addEventListener('click', (e) => {
+    if(e.target.classList.contains('add-to-cart')) {
+      addToCart(e.target.dataset.id);
+    }
+  });
+
+  cartBtn.addEventListener('click', () => {
+    cartSidebar.classList.remove('translate-x-full');
+  });
+
+  closeCartBtn.addEventListener('click', () => {
+    cartSidebar.classList.add('translate-x-full');
+  });
+
+  cartItemsContainer.addEventListener('click', (e) => {
+    if(e.target.classList.contains('remove-btn')) {
+      removeFromCart(e.target.dataset.id);
+    }
+  });
+
+  checkoutBtn.addEventListener('click', () => {
+    if(cart.length === 0) {
+      alert('Your cart is empty!');
+      return;
+    }
+    checkoutModal.style.display = 'flex';
+  });
+
+  cancelCheckoutBtn.addEventListener('click', () => {
+    checkoutModal.style.display = 'none';
+  });
+
+  checkoutForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert(`Thanks for your order, ${checkoutForm.name.value}! We will deliver your desserts soon.`);
+    cart = [];
+    renderCart();
+    checkoutModal.style.display = 'none';
+  });
+
+  renderDesserts();
+  renderCart();
+</script>
+
+</body>
+</html>
